@@ -1,0 +1,249 @@
+{
+  "dataset": {
+    "n": 3900,
+    "per_class": 650,
+    "cat_noise": 0.06,
+    "pri_noise": 0.12,
+    "train": 3120,
+    "test": 780,
+    "overlap": 0,
+    "vocab": 262,
+    "category_counts": {
+      "Academic": 660,
+      "Administrative": 652,
+      "Hostel": 652,
+      "Infrastructure": 648,
+      "Library": 644,
+      "Health": 644
+    },
+    "priority_counts": {
+      "Medium": 1443,
+      "Low": 1336,
+      "High": 1121
+    }
+  },
+  "baselines": {
+    "Naive Bayes": {
+      "acc": 91.41,
+      "prec": 91.6,
+      "rec": 91.41,
+      "f1": 91.44,
+      "train_acc": 94.26
+    },
+    "SVM": {
+      "acc": 91.92,
+      "prec": 92.08,
+      "rec": 91.92,
+      "f1": 91.95,
+      "train_acc": 94.58,
+      "priority_acc": 85.77
+    },
+    "Random Forest": {
+      "acc": 92.05,
+      "prec": 92.14,
+      "rec": 92.05,
+      "f1": 92.06,
+      "train_acc": 100.0
+    }
+  },
+  "lstm": {
+    "acc": 91.79,
+    "prec": 91.88,
+    "rec": 91.79,
+    "f1": 91.81,
+    "train_acc": 94.39,
+    "epochs": 16
+  },
+  "bilstm": {
+    "acc": 91.67,
+    "prec": 91.8,
+    "rec": 91.67,
+    "f1": 91.68,
+    "train_acc": 94.39,
+    "epochs": 15
+  },
+  "dual_bilstm": {
+    "cat": {
+      "acc": 91.67,
+      "prec": 91.78,
+      "rec": 91.67,
+      "f1": 91.69
+    },
+    "pri": {
+      "acc": 86.67,
+      "prec": 86.65,
+      "rec": 86.67,
+      "f1": 86.64
+    },
+    "train_cat_acc": 94.42,
+    "train_pri_acc": 87.53,
+    "epochs": 14,
+    "params": 323209,
+    "single_pri": {
+      "acc": 85.64,
+      "prec": 85.61,
+      "rec": 85.64,
+      "f1": 85.56
+    },
+    "two_model_params": 645257
+  },
+  "complainsense": {
+    "cat": {
+      "acc": 91.79,
+      "prec": 91.97,
+      "rec": 91.79,
+      "f1": 91.82
+    },
+    "pri": {
+      "acc": 86.54,
+      "prec": 87.01,
+      "rec": 86.54,
+      "f1": 86.54
+    },
+    "train_cat_acc": 94.23,
+    "train_pri_acc": 87.24,
+    "epochs": 13,
+    "high_recall": 78.67,
+    "confusion": [
+      [
+        119,
+        6,
+        3,
+        2,
+        1,
+        1
+      ],
+      [
+        5,
+        120,
+        4,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        122,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        6,
+        4,
+        118,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        1,
+        7,
+        116,
+        4
+      ],
+      [
+        2,
+        2,
+        1,
+        3,
+        0,
+        121
+      ]
+    ],
+    "per_class": [
+      {
+        "category": "Academic",
+        "precision": 92.97,
+        "recall": 90.15,
+        "f1": 91.54
+      },
+      {
+        "category": "Administrative",
+        "precision": 86.96,
+        "recall": 92.31,
+        "f1": 89.55
+      },
+      {
+        "category": "Health",
+        "precision": 90.37,
+        "recall": 94.57,
+        "f1": 92.42
+      },
+      {
+        "category": "Hostel",
+        "precision": 89.39,
+        "recall": 90.77,
+        "f1": 90.08
+      },
+      {
+        "category": "Infrastructure",
+        "precision": 98.31,
+        "recall": 89.23,
+        "f1": 93.55
+      },
+      {
+        "category": "Library",
+        "precision": 93.8,
+        "recall": 93.8,
+        "f1": 93.8
+      }
+    ]
+  },
+  "routing": {
+    "route_correct": 78.85,
+    "manual_h": 59.21,
+    "uwr_h": 36.87,
+    "reduction": 37.7,
+    "manual_high_h": 28.0,
+    "uwr_high_h": 11.91
+  },
+  "cross_validation": {
+    "folds": [
+      {
+        "fold": 1,
+        "cat_acc": 92.82,
+        "cat_f1": 92.82,
+        "pri_acc": 87.18
+      },
+      {
+        "fold": 2,
+        "cat_acc": 94.74,
+        "cat_f1": 94.75,
+        "pri_acc": 87.82
+      },
+      {
+        "fold": 3,
+        "cat_acc": 94.23,
+        "cat_f1": 94.22,
+        "pri_acc": 85.64
+      },
+      {
+        "fold": 4,
+        "cat_acc": 93.21,
+        "cat_f1": 93.21,
+        "pri_acc": 87.31
+      },
+      {
+        "fold": 5,
+        "cat_acc": 91.03,
+        "cat_f1": 91.02,
+        "pri_acc": 85.0
+      }
+    ],
+    "cat_acc_mean": 93.21,
+    "cat_acc_std": 1.44,
+    "cat_f1_mean": 93.2,
+    "cat_f1_std": 1.44,
+    "pri_acc_mean": 86.59,
+    "pri_acc_std": 1.21
+  },
+  "priority_baselines": {
+    "Naive Bayes": 85.77,
+    "Random Forest": 85.51,
+    "LSTM": 86.79
+  }
+}

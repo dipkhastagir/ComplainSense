@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "complainsense"
+version = "1.0.0"
+description = "Complaint categorisation, priority prediction and urgency weighted routing with a BiLSTM attention model"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "tensorflow>=2.16",
+    "tf-keras>=2.16",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyter>=1.0"]
+
+[project.scripts]
+complainsense = "complainsense.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
